@@ -1,0 +1,365 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="CategoriesDb">
+          <Key>
+            <PropertyRef Name="CategoryId" />
+          </Key>
+          <Property Name="CategoryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CategoryName" Type="nvarchar" MaxLength="100" />
+          <Property Name="Description" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="OrderDetailsDb">
+          <Key>
+            <PropertyRef Name="OrderDetailId" />
+          </Key>
+          <Property Name="OrderDetailId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OrderId" Type="int" />
+          <Property Name="ProductId" Type="int" />
+          <Property Name="Quantity" Type="int" />
+          <Property Name="UnitPrice" Type="int" />
+          <Property Name="Size" Type="varchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="OrdersDb">
+          <Key>
+            <PropertyRef Name="OrderId" />
+          </Key>
+          <Property Name="OrderId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="CustomerName" Type="nvarchar" MaxLength="100" />
+          <Property Name="CustomerPhone" Type="varchar" MaxLength="15" />
+          <Property Name="ShippingAddress" Type="nvarchar" MaxLength="255" />
+          <Property Name="OrderDate" Type="datetime" />
+          <Property Name="TotalAmount" Type="int" />
+          <Property Name="PaymentMethod" Type="nvarchar" MaxLength="50" />
+          <Property Name="OrderStatus" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="ProductsDb">
+          <Key>
+            <PropertyRef Name="ProductId" />
+          </Key>
+          <Property Name="ProductId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProductName" Type="nvarchar" MaxLength="200" />
+          <Property Name="Price" Type="int" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="Image" Type="nvarchar" MaxLength="500" />
+          <Property Name="CategoryId" Type="int" />
+        </EntityType>
+        <EntityType Name="UsersDb">
+          <Key>
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="UserId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Username" Type="varchar" MaxLength="50" />
+          <Property Name="Password" Type="varchar" MaxLength="100" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="100" />
+          <Property Name="Phone" Type="varchar" MaxLength="15" />
+          <Property Name="Address" Type="nvarchar" MaxLength="255" />
+          <Property Name="Role" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <Association Name="FK__OrderDeta__Order__5441852A">
+          <End Role="OrdersDb" Type="Self.OrdersDb" Multiplicity="0..1" />
+          <End Role="OrderDetailsDb" Type="Self.OrderDetailsDb" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrdersDb">
+              <PropertyRef Name="OrderId" />
+            </Principal>
+            <Dependent Role="OrderDetailsDb">
+              <PropertyRef Name="OrderId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OrderDeta__Produ__5535A963">
+          <End Role="ProductsDb" Type="Self.ProductsDb" Multiplicity="0..1" />
+          <End Role="OrderDetailsDb" Type="Self.OrderDetailsDb" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductsDb">
+              <PropertyRef Name="ProductId" />
+            </Principal>
+            <Dependent Role="OrderDetailsDb">
+              <PropertyRef Name="ProductId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OrdersDb__UserId__5165187F">
+          <End Role="UsersDb" Type="Self.UsersDb" Multiplicity="0..1" />
+          <End Role="OrdersDb" Type="Self.OrdersDb" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UsersDb">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="OrdersDb">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ProductsD__Categ__4CA06362">
+          <End Role="CategoriesDb" Type="Self.CategoriesDb" Multiplicity="0..1" />
+          <End Role="ProductsDb" Type="Self.ProductsDb" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CategoriesDb">
+              <PropertyRef Name="CategoryId" />
+            </Principal>
+            <Dependent Role="ProductsDb">
+              <PropertyRef Name="CategoryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ModelStoreContainer">
+          <EntitySet Name="CategoriesDb" EntityType="Self.CategoriesDb" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OrderDetailsDb" EntityType="Self.OrderDetailsDb" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OrdersDb" EntityType="Self.OrdersDb" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ProductsDb" EntityType="Self.ProductsDb" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UsersDb" EntityType="Self.UsersDb" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__OrderDeta__Order__5441852A" Association="Self.FK__OrderDeta__Order__5441852A">
+            <End Role="OrdersDb" EntitySet="OrdersDb" />
+            <End Role="OrderDetailsDb" EntitySet="OrderDetailsDb" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OrderDeta__Produ__5535A963" Association="Self.FK__OrderDeta__Produ__5535A963">
+            <End Role="ProductsDb" EntitySet="ProductsDb" />
+            <End Role="OrderDetailsDb" EntitySet="OrderDetailsDb" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OrdersDb__UserId__5165187F" Association="Self.FK__OrdersDb__UserId__5165187F">
+            <End Role="UsersDb" EntitySet="UsersDb" />
+            <End Role="OrdersDb" EntitySet="OrdersDb" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ProductsD__Categ__4CA06362" Association="Self.FK__ProductsD__Categ__4CA06362">
+            <End Role="CategoriesDb" EntitySet="CategoriesDb" />
+            <End Role="ProductsDb" EntitySet="ProductsDb" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="CategoriesDb">
+          <Key>
+            <PropertyRef Name="CategoryId" />
+          </Key>
+          <Property Name="CategoryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CategoryName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="ProductsDbs" Relationship="Self.FK__ProductsD__Categ__4CA06362" FromRole="CategoriesDb" ToRole="ProductsDb" />
+        </EntityType>
+        <EntityType Name="OrderDetailsDb">
+          <Key>
+            <PropertyRef Name="OrderDetailId" />
+          </Key>
+          <Property Name="OrderDetailId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OrderId" Type="Int32" />
+          <Property Name="ProductId" Type="Int32" />
+          <Property Name="Quantity" Type="Int32" />
+          <Property Name="UnitPrice" Type="Int32" />
+          <Property Name="Size" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="OrdersDb" Relationship="Self.FK__OrderDeta__Order__5441852A" FromRole="OrderDetailsDb" ToRole="OrdersDb" />
+          <NavigationProperty Name="ProductsDb" Relationship="Self.FK__OrderDeta__Produ__5535A963" FromRole="OrderDetailsDb" ToRole="ProductsDb" />
+        </EntityType>
+        <EntityType Name="OrdersDb">
+          <Key>
+            <PropertyRef Name="OrderId" />
+          </Key>
+          <Property Name="OrderId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="CustomerName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerPhone" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="ShippingAddress" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="OrderDate" Type="DateTime" Precision="3" />
+          <Property Name="TotalAmount" Type="Int32" />
+          <Property Name="PaymentMethod" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="OrderStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="OrderDetailsDbs" Relationship="Self.FK__OrderDeta__Order__5441852A" FromRole="OrdersDb" ToRole="OrderDetailsDb" />
+          <NavigationProperty Name="UsersDb" Relationship="Self.FK__OrdersDb__UserId__5165187F" FromRole="OrdersDb" ToRole="UsersDb" />
+        </EntityType>
+        <EntityType Name="ProductsDb">
+          <Key>
+            <PropertyRef Name="ProductId" />
+          </Key>
+          <Property Name="ProductId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProductName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Price" Type="Int32" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Image" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="CategoryId" Type="Int32" />
+          <NavigationProperty Name="CategoriesDb" Relationship="Self.FK__ProductsD__Categ__4CA06362" FromRole="ProductsDb" ToRole="CategoriesDb" />
+          <NavigationProperty Name="OrderDetailsDbs" Relationship="Self.FK__OrderDeta__Produ__5535A963" FromRole="ProductsDb" ToRole="OrderDetailsDb" />
+        </EntityType>
+        <EntityType Name="UsersDb">
+          <Key>
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="UserId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Username" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Password" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="FullName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Phone" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="Address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Role" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="OrdersDbs" Relationship="Self.FK__OrdersDb__UserId__5165187F" FromRole="UsersDb" ToRole="OrdersDb" />
+        </EntityType>
+        <Association Name="FK__ProductsD__Categ__4CA06362">
+          <End Role="CategoriesDb" Type="Self.CategoriesDb" Multiplicity="0..1" />
+          <End Role="ProductsDb" Type="Self.ProductsDb" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CategoriesDb">
+              <PropertyRef Name="CategoryId" />
+            </Principal>
+            <Dependent Role="ProductsDb">
+              <PropertyRef Name="CategoryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OrderDeta__Order__5441852A">
+          <End Role="OrdersDb" Type="Self.OrdersDb" Multiplicity="0..1" />
+          <End Role="OrderDetailsDb" Type="Self.OrderDetailsDb" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrdersDb">
+              <PropertyRef Name="OrderId" />
+            </Principal>
+            <Dependent Role="OrderDetailsDb">
+              <PropertyRef Name="OrderId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OrderDeta__Produ__5535A963">
+          <End Role="ProductsDb" Type="Self.ProductsDb" Multiplicity="0..1" />
+          <End Role="OrderDetailsDb" Type="Self.OrderDetailsDb" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductsDb">
+              <PropertyRef Name="ProductId" />
+            </Principal>
+            <Dependent Role="OrderDetailsDb">
+              <PropertyRef Name="ProductId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OrdersDb__UserId__5165187F">
+          <End Role="UsersDb" Type="Self.UsersDb" Multiplicity="0..1" />
+          <End Role="OrdersDb" Type="Self.OrdersDb" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UsersDb">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="OrdersDb">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CategoriesDbs" EntityType="Self.CategoriesDb" />
+          <EntitySet Name="OrderDetailsDbs" EntityType="Self.OrderDetailsDb" />
+          <EntitySet Name="OrdersDbs" EntityType="Self.OrdersDb" />
+          <EntitySet Name="ProductsDbs" EntityType="Self.ProductsDb" />
+          <EntitySet Name="UsersDbs" EntityType="Self.UsersDb" />
+          <AssociationSet Name="FK__ProductsD__Categ__4CA06362" Association="Self.FK__ProductsD__Categ__4CA06362">
+            <End Role="CategoriesDb" EntitySet="CategoriesDbs" />
+            <End Role="ProductsDb" EntitySet="ProductsDbs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OrderDeta__Order__5441852A" Association="Self.FK__OrderDeta__Order__5441852A">
+            <End Role="OrdersDb" EntitySet="OrdersDbs" />
+            <End Role="OrderDetailsDb" EntitySet="OrderDetailsDbs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OrderDeta__Produ__5535A963" Association="Self.FK__OrderDeta__Produ__5535A963">
+            <End Role="ProductsDb" EntitySet="ProductsDbs" />
+            <End Role="OrderDetailsDb" EntitySet="OrderDetailsDbs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OrdersDb__UserId__5165187F" Association="Self.FK__OrdersDb__UserId__5165187F">
+            <End Role="UsersDb" EntitySet="UsersDbs" />
+            <End Role="OrdersDb" EntitySet="OrdersDbs" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ModelStoreContainer" CdmEntityContainer="Entities">
+          <EntitySetMapping Name="CategoriesDbs">
+            <EntityTypeMapping TypeName="Model.CategoriesDb">
+              <MappingFragment StoreEntitySet="CategoriesDb">
+                <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+                <ScalarProperty Name="CategoryName" ColumnName="CategoryName" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrderDetailsDbs">
+            <EntityTypeMapping TypeName="Model.OrderDetailsDb">
+              <MappingFragment StoreEntitySet="OrderDetailsDb">
+                <ScalarProperty Name="OrderDetailId" ColumnName="OrderDetailId" />
+                <ScalarProperty Name="OrderId" ColumnName="OrderId" />
+                <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="UnitPrice" ColumnName="UnitPrice" />
+                <ScalarProperty Name="Size" ColumnName="Size" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrdersDbs">
+            <EntityTypeMapping TypeName="Model.OrdersDb">
+              <MappingFragment StoreEntitySet="OrdersDb">
+                <ScalarProperty Name="OrderId" ColumnName="OrderId" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+                <ScalarProperty Name="CustomerPhone" ColumnName="CustomerPhone" />
+                <ScalarProperty Name="ShippingAddress" ColumnName="ShippingAddress" />
+                <ScalarProperty Name="OrderDate" ColumnName="OrderDate" />
+                <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
+                <ScalarProperty Name="PaymentMethod" ColumnName="PaymentMethod" />
+                <ScalarProperty Name="OrderStatus" ColumnName="OrderStatus" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ProductsDbs">
+            <EntityTypeMapping TypeName="Model.ProductsDb">
+              <MappingFragment StoreEntitySet="ProductsDb">
+                <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+                <ScalarProperty Name="ProductName" ColumnName="ProductName" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Image" ColumnName="Image" />
+                <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UsersDbs">
+            <EntityTypeMapping TypeName="Model.UsersDb">
+              <MappingFragment StoreEntitySet="UsersDb">
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Role" ColumnName="Role" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
