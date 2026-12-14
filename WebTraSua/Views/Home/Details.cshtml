@@ -1,0 +1,51 @@
+﻿@model WebTraSua.Models.Product
+@{
+    ViewBag.Title = "Details";
+}
+
+<div style="margin-top: 40px; margin-bottom: 40px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+        <h2 style="color: #d35400; font-weight: 900; margin: 0; text-transform: uppercase;">
+            🥤 CHI TIẾT SẢN PHẨM
+        </h2>
+        <a href="@Url.Action("Index", "Cart")" class="btn" style="background-color: #f39c12; color: white; border-radius: 25px; padding: 10px 25px; font-weight: bold; box-shadow: 0 4px 10px rgba(243, 156, 18, 0.3); transition: 0.3s;">
+            🛒 Xem giỏ hàng
+        </a>
+    </div>
+
+    <div class="row" style="background: white; border-radius: 15px; padding: 40px; box-shadow: 0 15px 35px rgba(0,0,0,0.05);">
+
+        <div class="col-md-5 text-center">
+            <img src="@Model.Image" alt="@Model.ProductName" style="width: 100%; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); border: 4px solid #fffaf0;" />
+        </div>
+
+        <div class="col-md-7" style="padding-left: 40px;">
+            <h1 style="color: #2c3e50; font-weight: 900; margin-top: 0; font-size: 2.5em;">
+                @Model.ProductName
+            </h1>
+
+            <hr style="border-style: dashed; border-color: #ddd; margin: 20px 0;" />
+
+            <p style="color: #d35400; font-size: 2.2em; font-weight: 900; margin: 15px 0;">
+                @Model.Price.ToString("N0") ₫
+            </p>
+
+            <div style="color: #7f8c8d; font-size: 1.1em; line-height: 1.8; margin-bottom: 35px; background: #fdfbf7; padding: 25px; border-left: 4px solid #e67e22; border-radius: 0 10px 10px 0;">
+                <strong style="color: #2c3e50; font-size: 1.2em; display: block; margin-bottom: 10px;">
+                    📝 Mô tả chi tiết:
+                </strong>
+                @Model.Description
+            </div>
+
+            <div style="display: flex; align-items: center; flex-wrap: wrap;">
+                <a href="@Url.Action("AddToCart", "Cart", new { id = Model.ProductId })" class="btn" style="background: linear-gradient(135deg, #d35400, #e67e22); color: white; border-radius: 30px; padding: 15px 40px; font-weight: 800; font-size: 1.2em; transition: 0.3s; box-shadow: 0 8px 15px rgba(211, 84, 0, 0.3); border: none;">
+                    + CHO VÀO GIỎ HÀNG
+                </a>
+
+                <a href="@Url.Action("Index", "Home")" class="btn btn-default" style="border-radius: 30px; padding: 15px 30px; font-weight: 700; font-size: 1.1em; color: #7f8c8d; border: 2px solid #ddd; margin-left: 15px; transition: 0.3s;">
+                    Quay lại danh sách
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

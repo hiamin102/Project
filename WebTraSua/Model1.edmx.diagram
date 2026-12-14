@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="6588135a49a7491ca9dd78a945f56507" Name="Diagram1">
+        <EntityTypeShape EntityType="Model.CategoriesDb" Width="1.5" PointX="0.75" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.OrderDetailsDb" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.OrdersDb" Width="1.5" PointX="3" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.ProductsDb" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.UsersDb" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <AssociationConnector Association="Model.FK__ProductsD__Categ__4CA06362" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__OrderDeta__Order__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__OrderDeta__Produ__5535A963" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK__OrdersDb__UserId__5165187F" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

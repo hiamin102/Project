@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="CategoriesDb">
+    <Key>
+      <PropertyRef Name="CategoryId" />
+    </Key>
+    <Property Name="CategoryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CategoryName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="ProductsDbs" Relationship="Self.FK__ProductsD__Categ__4CA06362" FromRole="CategoriesDb" ToRole="ProductsDb" />
+  </EntityType>
+  <EntityType Name="OrderDetailsDb">
+    <Key>
+      <PropertyRef Name="OrderDetailId" />
+    </Key>
+    <Property Name="OrderDetailId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="OrderId" Type="Int32" />
+    <Property Name="ProductId" Type="Int32" />
+    <Property Name="Quantity" Type="Int32" />
+    <Property Name="UnitPrice" Type="Int32" />
+    <Property Name="Size" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="OrdersDb" Relationship="Self.FK__OrderDeta__Order__5441852A" FromRole="OrderDetailsDb" ToRole="OrdersDb" />
+    <NavigationProperty Name="ProductsDb" Relationship="Self.FK__OrderDeta__Produ__5535A963" FromRole="OrderDetailsDb" ToRole="ProductsDb" />
+  </EntityType>
+  <EntityType Name="OrdersDb">
+    <Key>
+      <PropertyRef Name="OrderId" />
+    </Key>
+    <Property Name="OrderId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserId" Type="Int32" />
+    <Property Name="CustomerName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="CustomerPhone" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ShippingAddress" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="OrderDate" Type="DateTime" Precision="3" />
+    <Property Name="TotalAmount" Type="Int32" />
+    <Property Name="PaymentMethod" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="OrderStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="OrderDetailsDbs" Relationship="Self.FK__OrderDeta__Order__5441852A" FromRole="OrdersDb" ToRole="OrderDetailsDb" />
+    <NavigationProperty Name="UsersDb" Relationship="Self.FK__OrdersDb__UserId__5165187F" FromRole="OrdersDb" ToRole="UsersDb" />
+  </EntityType>
+  <EntityType Name="ProductsDb">
+    <Key>
+      <PropertyRef Name="ProductId" />
+    </Key>
+    <Property Name="ProductId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ProductName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="Price" Type="Int32" />
+    <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Image" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="CategoryId" Type="Int32" />
+    <NavigationProperty Name="CategoriesDb" Relationship="Self.FK__ProductsD__Categ__4CA06362" FromRole="ProductsDb" ToRole="CategoriesDb" />
+    <NavigationProperty Name="OrderDetailsDbs" Relationship="Self.FK__OrderDeta__Produ__5535A963" FromRole="ProductsDb" ToRole="OrderDetailsDb" />
+  </EntityType>
+  <EntityType Name="UsersDb">
+    <Key>
+      <PropertyRef Name="UserId" />
+    </Key>
+    <Property Name="UserId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Username" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Password" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="FullName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Phone" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="Role" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="OrdersDbs" Relationship="Self.FK__OrdersDb__UserId__5165187F" FromRole="UsersDb" ToRole="OrdersDb" />
+  </EntityType>
+  <Association Name="FK__ProductsD__Categ__4CA06362">
+    <End Role="CategoriesDb" Type="Self.CategoriesDb" Multiplicity="0..1" />
+    <End Role="ProductsDb" Type="Self.ProductsDb" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CategoriesDb">
+        <PropertyRef Name="CategoryId" />
+      </Principal>
+      <Dependent Role="ProductsDb">
+        <PropertyRef Name="CategoryId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__OrderDeta__Order__5441852A">
+    <End Role="OrdersDb" Type="Self.OrdersDb" Multiplicity="0..1" />
+    <End Role="OrderDetailsDb" Type="Self.OrderDetailsDb" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="OrdersDb">
+        <PropertyRef Name="OrderId" />
+      </Principal>
+      <Dependent Role="OrderDetailsDb">
+        <PropertyRef Name="OrderId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__OrderDeta__Produ__5535A963">
+    <End Role="ProductsDb" Type="Self.ProductsDb" Multiplicity="0..1" />
+    <End Role="OrderDetailsDb" Type="Self.OrderDetailsDb" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ProductsDb">
+        <PropertyRef Name="ProductId" />
+      </Principal>
+      <Dependent Role="OrderDetailsDb">
+        <PropertyRef Name="ProductId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__OrdersDb__UserId__5165187F">
+    <End Role="UsersDb" Type="Self.UsersDb" Multiplicity="0..1" />
+    <End Role="OrdersDb" Type="Self.OrdersDb" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="UsersDb">
+        <PropertyRef Name="UserId" />
+      </Principal>
+      <Dependent Role="OrdersDb">
+        <PropertyRef Name="UserId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Entities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="CategoriesDbs" EntityType="Self.CategoriesDb" />
+    <EntitySet Name="OrderDetailsDbs" EntityType="Self.OrderDetailsDb" />
+    <EntitySet Name="OrdersDbs" EntityType="Self.OrdersDb" />
+    <EntitySet Name="ProductsDbs" EntityType="Self.ProductsDb" />
+    <EntitySet Name="UsersDbs" EntityType="Self.UsersDb" />
+    <AssociationSet Name="FK__ProductsD__Categ__4CA06362" Association="Self.FK__ProductsD__Categ__4CA06362">
+      <End Role="CategoriesDb" EntitySet="CategoriesDbs" />
+      <End Role="ProductsDb" EntitySet="ProductsDbs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__OrderDeta__Order__5441852A" Association="Self.FK__OrderDeta__Order__5441852A">
+      <End Role="OrdersDb" EntitySet="OrdersDbs" />
+      <End Role="OrderDetailsDb" EntitySet="OrderDetailsDbs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__OrderDeta__Produ__5535A963" Association="Self.FK__OrderDeta__Produ__5535A963">
+      <End Role="ProductsDb" EntitySet="ProductsDbs" />
+      <End Role="OrderDetailsDb" EntitySet="OrderDetailsDbs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__OrdersDb__UserId__5165187F" Association="Self.FK__OrdersDb__UserId__5165187F">
+      <End Role="UsersDb" EntitySet="UsersDbs" />
+      <End Role="OrdersDb" EntitySet="OrdersDbs" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

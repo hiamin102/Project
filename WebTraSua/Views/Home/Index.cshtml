@@ -1,0 +1,273 @@
+﻿@model List<WebTraSua.Models.Product>
+
+@{
+    ViewBag.Title = "Trang Chủ";
+}
+
+<style>
+    .banner-container {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        margin-bottom: 40px;
+        margin-top: 20px;
+    }
+
+    .category-scroll {
+        display: flex;
+        gap: 15px;
+        overflow-x: auto;
+        padding-bottom: 15px;
+        margin-bottom: 30px;
+    }
+
+        .category-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .category-scroll::-webkit-scrollbar-thumb {
+            background: #f39c12;
+            border-radius: 10px;
+        }
+
+    .category-item {
+        background: #fffaf0;
+        border: 2px solid #fdebd0;
+        color: #d35400;
+        padding: 12px 25px;
+        border-radius: 30px;
+        font-weight: 800;
+        font-size: 1.1em;
+        white-space: nowrap;
+        transition: 0.3s;
+        text-decoration: none;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    }
+
+        .category-item:hover, .category-item.active {
+            background: linear-gradient(135deg, #d35400, #e67e22);
+            color: #fff;
+            border-color: transparent;
+            text-decoration: none;
+            box-shadow: 0 6px 15px rgba(211, 84, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+    .product-card {
+        border: none;
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+        background: #fff;
+        transition: all 0.3s ease;
+        margin-bottom: 30px;
+        position: relative;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+
+        .product-card:hover {
+            box-shadow: 0 15px 35px rgba(211, 84, 0, 0.15);
+            transform: translateY(-8px);
+        }
+
+    .product-img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 15px;
+    }
+
+    .badge-new {
+        position: absolute;
+        top: 25px;
+        left: 25px;
+        background: linear-gradient(135deg, #e74c3c, #c0392b);
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 900;
+        box-shadow: 0 4px 10px rgba(231, 76, 60, 0.4);
+    }
+
+    .product-name {
+        font-size: 1.2em;
+        font-weight: 800;
+        height: 45px;
+        overflow: hidden;
+        color: #2c3e50;
+        margin-bottom: 5px;
+    }
+
+    .product-price {
+        color: #d35400;
+        font-weight: 900;
+        font-size: 1.4em;
+        margin-bottom: 20px;
+    }
+
+    .btn-buy {
+        background: linear-gradient(135deg, #d35400, #e67e22);
+        color: white;
+        border: none;
+        font-weight: 800;
+        transition: 0.3s;
+        border-radius: 25px;
+        padding: 10px;
+        box-shadow: 0 6px 15px rgba(211, 84, 0, 0.2);
+    }
+
+        .btn-buy:hover {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            color: white;
+            box-shadow: 0 8px 20px rgba(211, 84, 0, 0.4);
+        }
+
+    .btn-detail {
+        border-radius: 25px;
+        font-weight: 700;
+        color: #7f8c8d;
+        border: 2px solid #ecf0f1;
+        padding: 10px;
+        transition: 0.3s;
+        background: #fff;
+    }
+
+        .btn-detail:hover {
+            border-color: #d35400;
+            color: #d35400;
+        }
+</style>
+
+<div class="row">
+    <div class="col-md-12">
+        <div id="zuiZuiCarousel" class="carousel slide banner-container" data-ride="carousel">
+            <ol class="carousel-indicators">
+                <li data-target="#zuiZuiCarousel" data-slide-to="0" class="active"></li>
+                <li data-target="#zuiZuiCarousel" data-slide-to="1"></li>
+            </ol>
+            <div class="carousel-inner">
+                <div class="item active">
+                    <img src="https://images.unsplash.com/photo-1558857563-b371033873b8?q=80&w=1200&h=400&fit=crop" alt="Trà Sữa" style="width:100%; height:400px; object-fit: cover;">
+                </div>
+                <div class="item">
+                    <img src="https://images.unsplash.com/photo-1577805947697-89e18249d767?q=80&w=1200&h=400&fit=crop" alt="Trái Cây" style="width:100%; height:400px; object-fit: cover;">
+                </div>
+            </div>
+            <a class="left carousel-control" href="#zuiZuiCarousel" data-slide="prev" style="background-image: none;"><span class="glyphicon glyphicon-chevron-left"></span></a>
+            <a class="right carousel-control" href="#zuiZuiCarousel" data-slide="next" style="background-image: none;"><span class="glyphicon glyphicon-chevron-right"></span></a>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-12 category-scroll">
+    <a href="@Url.Action("Index", "Home")" class="category-item @(ViewBag.CurrentCategory == null ? "active" : "")">🔥 Tất cả món</a>
+    <a href="@Url.Action("Index", "Home", new { categoryId = 1 })" class="category-item @(ViewBag.CurrentCategory == 1 ? "active" : "")">🧋 Trà Sữa ZuiZui</a>
+    <a href="@Url.Action("Index", "Home", new { categoryId = 2 })" class="category-item @(ViewBag.CurrentCategory == 2 ? "active" : "")">🍓 Trà Trái Cây</a>
+    <a href="@Url.Action("Index", "Home", new { categoryId = 3 })" class="category-item @(ViewBag.CurrentCategory == 3 ? "active" : "")">🥛 Sữa Tươi</a>
+    <a href="@Url.Action("Index", "Home", new { categoryId = 4 })" class="category-item @(ViewBag.CurrentCategory == 4 ? "active" : "")">❄️ Đá Xay</a>
+    <a href="@Url.Action("Index", "Home", new { categoryId = 5 })" class="category-item @(ViewBag.CurrentCategory == 5 ? "active" : "")">☕ Macchiato</a>
+</div>
+
+<div class="row" style="margin-bottom: 30px;">
+    <div class="col-md-12 text-center">
+        <h2 style="color: #d35400; font-weight: 900; text-transform: uppercase; margin-bottom: 5px;">Món Ngon Phải Thử</h2>
+        <p style="color: #7f8c8d; font-size: 1.1em;">Những ly trà sữa được yêu thích nhất tại ZuiZui</p>
+    </div>
+</div>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-3 col-sm-6">
+            <div class="product-card">
+                <span class="badge-new">Bestseller</span>
+                <a href="@Url.Action("Details", "Home", new { id = item.ProductId })">
+                    <img src="@item.Image" alt="@item.ProductName" class="product-img" />
+                </a>
+                <h4 class="product-name" title="@item.ProductName">@item.ProductName</h4>
+                <p class="product-price">@item.Price.ToString("N0") ₫</p>
+                <div class="row" style="margin: 0 -5px;">
+                    <div class="col-xs-5" style="padding: 0 5px;">
+                        <a href="@Url.Action("Details", "Home", new { id = item.ProductId })" class="btn btn-block btn-detail">Chi tiết</a>
+                    </div>
+                    <div class="col-xs-7" style="padding: 0 5px;">
+                        <button type="button" class="btn btn-buy btn-block" data-toggle="modal" data-target="#modalBuy_@item.ProductId">
+                            🛒 Mua ngay
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="modalBuy_@item.ProductId" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-sm" role="document">
+                <div class="modal-content" style="border-radius: 15px; overflow: hidden; border: none; box-shadow: 0 15px 35px rgba(0,0,0,0.2);">
+                    <form action="@Url.Action("AddToCart", "Cart")" method="get">
+                        <input type="hidden" name="id" value="@item.ProductId" />
+
+                        <div class="modal-header" style="background: linear-gradient(135deg, #d35400, #e67e22); color: white; border-bottom: none; padding: 20px;">
+                            <button type="button" class="close" data-dismiss="modal" style="color:white; opacity: 1; text-shadow: none;">&times;</button>
+                            <h4 class="modal-title" style="font-weight: 800; font-size: 1.3em;">@item.ProductName</h4>
+                        </div>
+
+                        <div class="modal-body text-left" style="padding: 20px; background: #fdfbf7;">
+                            <div style="font-weight: 800; margin-bottom: 10px; color: #2c3e50; font-size: 1.1em;">🥤 Kích cỡ</div>
+                            <div style="margin-bottom: 20px;">
+                                <label class="radio-inline" style="font-weight: 600; color: #34495e;">
+                                    <input type="radio" name="size" value="Size M" class="size-option" checked
+                                           data-target="btnSubmit_@item.ProductId"
+                                           data-text="Thêm vào giỏ - @item.Price.ToString("N0") ₫">
+                                    Size M
+                                </label>
+
+                                <label class="radio-inline" style="font-weight: 600; color: #34495e;">
+                                    <input type="radio" name="size" value="Size L" class="size-option"
+                                           data-target="btnSubmit_@item.ProductId"
+                                           data-text="Thêm vào giỏ - @((item.Price + 5000).ToString("N0")) ₫">
+                                    Size L
+                                </label>
+                            </div>
+
+                            <div style="font-weight: 800; margin-bottom: 10px; color: #2c3e50; font-size: 1.1em;">🧊 Lượng đá</div>
+                            <div style="margin-bottom: 20px;">
+                                <label class="radio-inline" style="font-weight: 600; color: #34495e;"><input type="radio" name="ice" value="100% Đá" checked> 100%</label>
+                                <label class="radio-inline" style="font-weight: 600; color: #34495e;"><input type="radio" name="ice" value="50% Đá"> 50%</label>
+                                <label class="radio-inline" style="font-weight: 600; color: #34495e;"><input type="radio" name="ice" value="Không Đá"> 0%</label>
+                            </div>
+
+                            <div style="font-weight: 800; margin-bottom: 10px; color: #2c3e50; font-size: 1.1em;">🍬 Lượng đường</div>
+                            <div style="margin-bottom: 10px;">
+                                <label class="radio-inline" style="font-weight: 600; color: #34495e;"><input type="radio" name="sugar" value="100% Đường" checked> 100%</label>
+                                <label class="radio-inline" style="font-weight: 600; color: #34495e;"><input type="radio" name="sugar" value="50% Đường"> 50%</label>
+                                <label class="radio-inline" style="font-weight: 600; color: #34495e;"><input type="radio" name="sugar" value="Không Đường"> 0%</label>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer" style="border-top: none; background: #fdfbf7; padding: 0 20px 20px 20px;">
+                            <button type="submit" id="btnSubmit_@item.ProductId" class="btn btn-buy btn-block" style="padding: 12px; font-size: 1.1em;">
+                                Thêm vào giỏ - @item.Price.ToString("N0") ₫
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+        document.querySelectorAll('.size-option').forEach(function (radio) {
+            radio.addEventListener('change', function () {
+                var targetId = radio.getAttribute('data-target');
+                var newText = radio.getAttribute('data-text');
+                if (targetId && newText) {
+                    var btn = document.getElementById(targetId);
+                    if (btn) {
+                        btn.innerText = newText;
+                    }
+                }
+            });
+        });
+</script>

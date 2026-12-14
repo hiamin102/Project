@@ -1,0 +1,119 @@
+﻿@model List<WebTraSua.Models.CartItem>
+
+@{
+    ViewBag.Title = "Giỏ Hàng Của Bạn";
+}
+
+<div class="container" style="margin-top: 40px; margin-bottom: 50px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h2 style="color: #d35400; font-weight: 900; margin: 0; text-transform: uppercase;">
+            🛒 GIỎ HÀNG CỦA BẠN
+        </h2>
+        <p style="color: #7f8c8d; font-size: 1.1em; margin-top: 5px;">Kiểm tra lại các món nước trước khi thanh toán nhé!</p>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div style="background: white; border-radius: 20px; padding: 60px 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.05); max-width: 600px; margin: 0 auto;">
+            <div style="font-size: 80px; margin-bottom: 20px; opacity: 0.5;">🧋</div>
+            <h3 style="color: #2c3e50; font-weight: 800; margin-bottom: 15px;">Giỏ hàng hiện đang trống!</h3>
+            <p style="color: #7f8c8d; font-size: 1.1em; margin-bottom: 30px;">Bạn chưa chọn món nước nào, hãy dạo quanh thực đơn và chọn cho mình một ly trà sữa thật ngon nhé.</p>
+            <a href="@Url.Action("Index", "Home")" class="btn" style="background: linear-gradient(135deg, #d35400, #e67e22); color: white; border-radius: 30px; padding: 12px 35px; font-weight: 800; font-size: 1.1em; box-shadow: 0 8px 15px rgba(211, 84, 0, 0.3); transition: 0.3s;">
+                Quay lại chọn món
+            </a>
+        </div>
+    }
+    else
+    {
+        <div style="background: white; border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 30px; overflow-x: auto;">
+            <table class="table" style="margin-bottom: 0; min-width: 600px;">
+                <thead>
+                    <tr style="color: #7f8c8d; font-size: 1.05em; border-bottom: 2px solid #f0f0f0;">
+                        <th style="border: none; padding-bottom: 15px;">Tên sản phẩm</th>
+                        <th style="border: none; padding-bottom: 15px; text-align: right;">Giá tiền</th>
+                        <th style="border: none; padding-bottom: 15px; text-align: center;">Số lượng</th>
+                        <th style="border: none; padding-bottom: 15px; text-align: right;">Thành tiền</th>
+                        <th style="border: none; padding-bottom: 15px; text-align: center;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr style="border-bottom: 1px dashed #f0f0f0; transition: background-color 0.2s;">
+                            <td style="border: none; padding: 20px 8px; vertical-align: middle;">
+                                <strong style="color: #2c3e50; font-size: 1.15em;">🥤 @item.ProductName</strong>
+
+
+                                @if (!string.IsNullOrEmpty(item.Size))
+                                {
+                                    <div style="color: #d35400; font-size: 0.9em; margin-top: 5px; font-weight: 600; background: #fffaf0; display: inline-block; padding: 2px 10px; border-radius: 10px; border: 1px solid #fdebd0;">
+                                        @item.Size
+                                    </div>
+                                }
+                            </td>
+
+                            <td style="border: none; padding: 20px 8px; vertical-align: middle; text-align: right; color: #7f8c8d; font-weight: 600;">
+                                @String.Format("{0:N0}", item.Price) ₫
+                            </td>
+
+                            <td style="border: none; padding: 20px 8px; vertical-align: middle; text-align: center;">
+                                <form action="@Url.Action("UpdateCart", "Cart")" method="post" style="display:inline; margin: 0;">
+                                    <input type="hidden" name="productId" value="@item.ProductId" />
+                                    <input type="number" name="quantity" value="@item.Quantity"
+                                           min="1" max="99"
+                                           style="width: 70px; text-align: center; border-radius: 20px; border: 2px solid #eee; padding: 6px; font-weight: 800; color: #d35400; outline: none; background: #fdfbf7;"
+                                           onchange="this.form.submit()" title="Thay đổi số lượng sẽ tự cập nhật" />
+                                </form>
+                            </td>
+
+                            <td style="border: none; padding: 20px 8px; vertical-align: middle; text-align: right; color: #d35400; font-weight: 900; font-size: 1.1em;">
+                                @String.Format("{0:N0}", item.Total) ₫
+                            </td>
+
+                            <td style="border: none; padding: 20px 8px; vertical-align: middle; text-align: center;">
+                                <a href="@Url.Action("RemoveFromCart", "Cart", new { id = item.ProductId })" class="btn btn-sm" style="background: #fadbd8; color: #e74c3c; border-radius: 20px; font-weight: 700; padding: 5px 15px; border: none; transition: 0.3s;" onmouseover="this.style.background='#e74c3c'; this.style.color='white';" onmouseout="this.style.background='#fadbd8'; this.style.color='#e74c3c';">
+                                    🗑️ Gỡ bỏ
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div style="background: #fffaf0; border: 1px solid #fdebd0; border-radius: 20px; padding: 30px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; box-shadow: 0 5px 15px rgba(211, 84, 0, 0.05);">
+
+            <div style="margin-bottom: 15px;">
+                <span style="font-size: 1.2em; color: #2c3e50; font-weight: 800;">Tổng tiền giỏ hàng:</span>
+                <span style="color: #e74c3c; font-weight: 900; font-size: 1.8em; margin-left: 10px; display: inline-block;">
+                    @(ViewBag.TongTien != null ? ((int)ViewBag.TongTien).ToString("N0") : "0") ₫
+                </span>
+            </div>
+
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <a href="@Url.Action("Index", "Home")" class="btn" style="border-radius: 30px; padding: 12px 25px; font-weight: 700; font-size: 1.1em; color: #7f8c8d; border: 2px solid #ddd; background: white; transition: 0.3s;" onmouseover="this.style.borderColor='#d35400'; this.style.color='#d35400';" onmouseout="this.style.borderColor='#ddd'; this.style.color='#7f8c8d';">
+                    Tiếp tục mua hàng
+                </a>
+
+                <a href="@Url.Action("Checkout", "Cart")" id="btnCheckout" class="btn" style="background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; border-radius: 30px; padding: 12px 35px; font-weight: 800; font-size: 1.1em; border: none; box-shadow: 0 8px 15px rgba(39, 174, 96, 0.3); transition: 0.3s;">
+                    🚀 Thanh toán ngay
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+                document.getElementById("btnCheckout")?.addEventListener("click", function (e) {
+                    if (this.classList.contains("disabled")) {
+                        e.preventDefault();
+                        return;
+                    }
+
+                    this.innerHTML = "⏳ Đang xử lý...";
+                    this.classList.add("disabled");
+                    this.style.pointerEvents = "none";
+                    this.style.opacity = "0.7";
+                    this.style.boxShadow = "none";
+                });
+</script>
