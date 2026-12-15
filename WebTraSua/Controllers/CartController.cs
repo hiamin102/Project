@@ -48,7 +48,7 @@ namespace WebTraSua.Controllers
                     int giaBan = Convert.ToInt32(sp.Price);
                     if (size == "Size L")
                     {
-                        giaBan += 10000;
+                        giaBan += 5000;
                     }
 
                     CartItem monMoi = new CartItem();
@@ -72,6 +72,7 @@ namespace WebTraSua.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult UpdateCart(int productId, int quantity)
         {
             List<CartItem> cart = GetCart();
@@ -100,7 +101,8 @@ namespace WebTraSua.Controllers
 
             return RedirectToAction("Index");
         }
-
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult Checkout()
         {
             List<CartItem> cart = GetCart();

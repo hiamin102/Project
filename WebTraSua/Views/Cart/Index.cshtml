@@ -58,6 +58,7 @@
 
                             <td style="border: none; padding: 20px 8px; vertical-align: middle; text-align: center;">
                                 <form action="@Url.Action("UpdateCart", "Cart")" method="post" style="display:inline; margin: 0;">
+                                    @Html.AntiForgeryToken()
                                     <input type="hidden" name="productId" value="@item.ProductId" />
                                     <input type="number" name="quantity" value="@item.Quantity"
                                            min="1" max="99"
@@ -95,9 +96,12 @@
                     Tiếp tục mua hàng
                 </a>
 
-                <a href="@Url.Action("Checkout", "Cart")" id="btnCheckout" class="btn" style="background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; border-radius: 30px; padding: 12px 35px; font-weight: 800; font-size: 1.1em; border: none; box-shadow: 0 8px 15px rgba(39, 174, 96, 0.3); transition: 0.3s;">
-                    🚀 Thanh toán ngay
-                </a>
+                <form id="formCheckout" action="@Url.Action("Checkout", "Cart")" method="post" style="display: inline; margin: 0;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" id="btnCheckout" class="btn" style="background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; border-radius: 30px; padding: 12px 35px; font-weight: 800; font-size: 1.1em; border: none; box-shadow: 0 8px 15px rgba(39, 174, 96, 0.3); transition: 0.3s;">
+                        🚀 Thanh toán ngay
+                    </button>
+                </form>
             </div>
         </div>
     }

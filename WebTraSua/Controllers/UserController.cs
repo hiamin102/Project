@@ -14,6 +14,7 @@ namespace WebTraSua.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult Register(UsersDb user)
         {
             if (string.IsNullOrEmpty(user.Username) || string.IsNullOrEmpty(user.Password))
@@ -50,6 +51,7 @@ namespace WebTraSua.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult Login(string Username, string Password)
         {
             if (string.IsNullOrEmpty(Username) || string.IsNullOrEmpty(Password))
