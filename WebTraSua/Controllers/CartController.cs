@@ -21,6 +21,14 @@ namespace WebTraSua.Controllers
             return cart;
         }
 
+        private bool IsSameItem(CartItem x, int productId, string size, string ice, string sugar)
+        {
+            return x.ProductId == productId
+                && string.Equals(x.Size ?? "", size ?? "", StringComparison.OrdinalIgnoreCase)
+                && string.Equals(x.Ice ?? "", ice ?? "", StringComparison.OrdinalIgnoreCase)
+                && string.Equals(x.Sugar ?? "", sugar ?? "", StringComparison.OrdinalIgnoreCase);
+        }
+
         [HttpGet]
         public ActionResult Index()
         {
@@ -29,19 +37,23 @@ namespace WebTraSua.Controllers
             return View(cart);
         }
 
-        public ActionResult AddToCart(int id, string size = "Size M", string ice = "100% Đá", string sugar = "100% Đường")
+        public ActionResult AddToCart(int id, string size = "Size M", string ice = "100% Đá", string sugar = "100% Đường", int quantity = 1, bool goToCart = false)
         {
+            if (string.IsNullOrWhiteSpace(size)) size = "Size M";
+            if (string.IsNullOrWhiteSpace(ice)) ice = "100% Đá";
+            if (string.IsNullOrWhiteSpace(sugar)) sugar = "100% Đường";
+            if (quantity < 1) quantity = 1;
+            if (quantity > 99) quantity = 99;
+
             List<CartItem> cart = GetCart();
-            var item = cart.FirstOrDefault(x => x.ProductId == id);
+            var item = cart.FirstOrDefault(x => IsSameItem(x, id, size, ice, sugar));
 
             if (item != null)
             {
-
-                item.Quantity++;
+                item.Quantity += quantity;
             }
             else
             {
-
                 var sp = d.ProductsDbs.FirstOrDefault(x => x.ProductId == id);
                 if (sp != null)
                 {
@@ -55,13 +67,18 @@ namespace WebTraSua.Controllers
                     monMoi.ProductId = sp.ProductId;
                     monMoi.ProductName = sp.ProductName;
                     monMoi.Price = giaBan;
-                    monMoi.Quantity = 1;
+                    monMoi.Quantity = quantity;
                     monMoi.Size = size;
                     monMoi.Ice = ice;
                     monMoi.Sugar = sugar;
 
                     cart.Add(monMoi);
                 }
+            }
+
+            if (goToCart)
+            {
+                return RedirectToAction("Index", "Cart");
             }
 
             if (Request.UrlReferrer != null)
@@ -73,10 +90,10 @@ namespace WebTraSua.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult UpdateCart(int productId, int quantity)
+        public ActionResult UpdateCart(int productId, string size, string ice, string sugar, int quantity)
         {
             List<CartItem> cart = GetCart();
-            var item = cart.FirstOrDefault(x => x.ProductId == productId);
+            var item = cart.FirstOrDefault(x => IsSameItem(x, productId, size, ice, sugar));
 
             if (item != null)
             {
@@ -89,10 +106,47 @@ namespace WebTraSua.Controllers
             return RedirectToAction("Index");
         }
 
-        public ActionResult RemoveFromCart(int id)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult UpdateSize(int productId, string oldSize, string ice, string sugar, string newSize)
+        {
+            if (string.IsNullOrWhiteSpace(newSize))
+            {
+                return RedirectToAction("Index");
+            }
+
+            List<CartItem> cart = GetCart();
+            var item = cart.FirstOrDefault(x => IsSameItem(x, productId, oldSize, ice, sugar));
+
+            if (item != null && !string.Equals(item.Size ?? "", newSize, StringComparison.OrdinalIgnoreCase))
+            {
+                var existing = cart.FirstOrDefault(x => x != item && IsSameItem(x, productId, newSize, ice, sugar));
+                if (existing != null)
+                {
+                    existing.Quantity += item.Quantity;
+                    cart.Remove(item);
+                }
+                else
+                {
+                    var sp = d.ProductsDbs.FirstOrDefault(x => x.ProductId == productId);
+                    int giaGoc = sp != null
+                        ? Convert.ToInt32(sp.Price)
+                        : (item.Size == "Size L" ? item.Price - 5000 : item.Price);
+
+                    item.Size = newSize;
+                    item.Price = (newSize == "Size L") ? giaGoc + 5000 : giaGoc;
+                }
+            }
+
+            return RedirectToAction("Index");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult RemoveFromCart(int id, string size, string ice, string sugar)
         {
             List<CartItem> cart = GetCart();
-            var item = cart.FirstOrDefault(x => x.ProductId == id);
+            var item = cart.FirstOrDefault(x => IsSameItem(x, id, size, ice, sugar));
 
             if (item != null)
             {
@@ -101,6 +155,7 @@ namespace WebTraSua.Controllers
 
             return RedirectToAction("Index");
         }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Checkout()

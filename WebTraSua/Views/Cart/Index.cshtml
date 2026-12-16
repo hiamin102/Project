@@ -26,7 +26,7 @@
     else
     {
         <div style="background: white; border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 30px; overflow-x: auto;">
-            <table class="table" style="margin-bottom: 0; min-width: 600px;">
+            <table class="table" style="margin-bottom: 0; min-width: 650px;">
                 <thead>
                     <tr style="color: #7f8c8d; font-size: 1.05em; border-bottom: 2px solid #f0f0f0;">
                         <th style="border: none; padding-bottom: 15px;">Tên sản phẩm</th>
@@ -39,17 +39,36 @@
                 <tbody>
                     @foreach (var item in Model)
                     {
+                        var currentSize = string.IsNullOrEmpty(item.Size) ? "Size M" : item.Size;
+                        var currentIce = string.IsNullOrEmpty(item.Ice) ? "100% Đá" : item.Ice;
+                        var currentSugar = string.IsNullOrEmpty(item.Sugar) ? "100% Đường" : item.Sugar;
+
                         <tr style="border-bottom: 1px dashed #f0f0f0; transition: background-color 0.2s;">
                             <td style="border: none; padding: 20px 8px; vertical-align: middle;">
                                 <strong style="color: #2c3e50; font-size: 1.15em;">🥤 @item.ProductName</strong>
 
+                                <div style="margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                                    <form action="@Url.Action("UpdateSize", "Cart")" method="post" style="display: inline; margin: 0;">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="productId" value="@item.ProductId" />
+                                        <input type="hidden" name="oldSize" value="@item.Size" />
+                                        <input type="hidden" name="ice" value="@item.Ice" />
+                                        <input type="hidden" name="sugar" value="@item.Sugar" />
+                                        <select name="newSize" onchange="this.form.submit()" title="Chọn lại Size"
+                                                style="color: #d35400; font-size: 0.9em; font-weight: 700; background: #fffaf0; padding: 3px 10px; border-radius: 10px; border: 1px solid #f39c12; outline: none; cursor: pointer;">
+                                            <option value="Size M" selected="@(currentSize != "Size L")">Size M</option>
+                                            <option value="Size L" selected="@(currentSize == "Size L")">Size L</option>
+                                        </select>
+                                    </form>
 
-                                @if (!string.IsNullOrEmpty(item.Size))
-                                {
-                                    <div style="color: #d35400; font-size: 0.9em; margin-top: 5px; font-weight: 600; background: #fffaf0; display: inline-block; padding: 2px 10px; border-radius: 10px; border: 1px solid #fdebd0;">
-                                        @item.Size
-                                    </div>
-                                }
+                                    <span style="color: #2980b9; font-size: 0.88em; font-weight: 600; background: #ebf5fb; padding: 3px 10px; border-radius: 10px; border: 1px solid #d6eaf8;">
+                                        🧊 @currentIce
+                                    </span>
+
+                                    <span style="color: #8e44ad; font-size: 0.88em; font-weight: 600; background: #f5eef8; padding: 3px 10px; border-radius: 10px; border: 1px solid #e8daef;">
+                                        🍬 @currentSugar
+                                    </span>
+                                </div>
                             </td>
 
                             <td style="border: none; padding: 20px 8px; vertical-align: middle; text-align: right; color: #7f8c8d; font-weight: 600;">
@@ -60,6 +79,9 @@
                                 <form action="@Url.Action("UpdateCart", "Cart")" method="post" style="display:inline; margin: 0;">
                                     @Html.AntiForgeryToken()
                                     <input type="hidden" name="productId" value="@item.ProductId" />
+                                    <input type="hidden" name="size" value="@item.Size" />
+                                    <input type="hidden" name="ice" value="@item.Ice" />
+                                    <input type="hidden" name="sugar" value="@item.Sugar" />
                                     <input type="number" name="quantity" value="@item.Quantity"
                                            min="1" max="99"
                                            style="width: 70px; text-align: center; border-radius: 20px; border: 2px solid #eee; padding: 6px; font-weight: 800; color: #d35400; outline: none; background: #fdfbf7;"
@@ -72,9 +94,16 @@
                             </td>
 
                             <td style="border: none; padding: 20px 8px; vertical-align: middle; text-align: center;">
-                                <a href="@Url.Action("RemoveFromCart", "Cart", new { id = item.ProductId })" class="btn btn-sm" style="background: #fadbd8; color: #e74c3c; border-radius: 20px; font-weight: 700; padding: 5px 15px; border: none; transition: 0.3s;" onmouseover="this.style.background='#e74c3c'; this.style.color='white';" onmouseout="this.style.background='#fadbd8'; this.style.color='#e74c3c';">
-                                    🗑️ Gỡ bỏ
-                                </a>
+                                <form action="@Url.Action("RemoveFromCart", "Cart")" method="post" style="display: inline; margin: 0;">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@item.ProductId" />
+                                    <input type="hidden" name="size" value="@item.Size" />
+                                    <input type="hidden" name="ice" value="@item.Ice" />
+                                    <input type="hidden" name="sugar" value="@item.Sugar" />
+                                    <button type="submit" class="btn btn-sm" style="background: #fadbd8; color: #e74c3c; border-radius: 20px; font-weight: 700; padding: 5px 15px; border: none; transition: 0.3s;" onmouseover="this.style.background='#e74c3c'; this.style.color='white';" onmouseout="this.style.background='#fadbd8'; this.style.color='#e74c3c';">
+                                        🗑️ Gỡ bỏ
+                                    </button>
+                                </form>
                             </td>
                         </tr>
                     }
@@ -108,16 +137,16 @@
 </div>
 
 <script>
-                document.getElementById("btnCheckout")?.addEventListener("click", function (e) {
-                    if (this.classList.contains("disabled")) {
-                        e.preventDefault();
-                        return;
-                    }
+        document.getElementById("btnCheckout")?.addEventListener("click", function (e) {
+            if (this.classList.contains("disabled")) {
+                e.preventDefault();
+                return;
+            }
 
-                    this.innerHTML = "⏳ Đang xử lý...";
-                    this.classList.add("disabled");
-                    this.style.pointerEvents = "none";
-                    this.style.opacity = "0.7";
-                    this.style.boxShadow = "none";
-                });
+            this.innerHTML = "⏳ Đang xử lý...";
+            this.classList.add("disabled");
+            this.style.pointerEvents = "none";
+            this.style.opacity = "0.7";
+            this.style.boxShadow = "none";
+        });
 </script>

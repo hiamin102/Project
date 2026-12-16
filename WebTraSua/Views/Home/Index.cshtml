@@ -138,6 +138,51 @@
             border-color: #d35400;
             color: #d35400;
         }
+
+    .qty-control {
+        display: inline-flex;
+        align-items: center;
+        border: 2px solid #f0e6d2;
+        border-radius: 25px;
+        background: #ffffff;
+        overflow: hidden;
+    }
+
+    .qty-btn {
+        width: 36px;
+        height: 36px;
+        border: none;
+        background: #fffaf0;
+        color: #d35400;
+        font-weight: 900;
+        font-size: 1.2em;
+        cursor: pointer;
+        outline: none;
+        transition: 0.2s;
+    }
+
+        .qty-btn:hover {
+            background: #d35400;
+            color: #ffffff;
+        }
+
+    .qty-input {
+        width: 50px;
+        height: 36px;
+        border: none;
+        text-align: center;
+        font-weight: 800;
+        color: #2c3e50;
+        outline: none;
+        background: #ffffff;
+        -moz-appearance: textfield;
+    }
+
+        .qty-input::-webkit-outer-spin-button,
+        .qty-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
 </style>
 
 <div class="row">
@@ -217,15 +262,13 @@
                             <div style="margin-bottom: 20px;">
                                 <label class="radio-inline" style="font-weight: 600; color: #34495e;">
                                     <input type="radio" name="size" value="Size M" class="size-option" checked
-                                           data-target="btnSubmit_@item.ProductId"
-                                           data-text="Thêm vào giỏ - @item.Price.ToString("N0") ₫">
+                                           data-price="@Convert.ToInt32(item.Price)">
                                     Size M
                                 </label>
 
                                 <label class="radio-inline" style="font-weight: 600; color: #34495e;">
                                     <input type="radio" name="size" value="Size L" class="size-option"
-                                           data-target="btnSubmit_@item.ProductId"
-                                           data-text="Thêm vào giỏ - @((item.Price + 5000).ToString("N0")) ₫">
+                                           data-price="@(Convert.ToInt32(item.Price) + 5000)">
                                     Size L
                                 </label>
                             </div>
@@ -238,16 +281,25 @@
                             </div>
 
                             <div style="font-weight: 800; margin-bottom: 10px; color: #2c3e50; font-size: 1.1em;">🍬 Lượng đường</div>
-                            <div style="margin-bottom: 10px;">
+                            <div style="margin-bottom: 20px;">
                                 <label class="radio-inline" style="font-weight: 600; color: #34495e;"><input type="radio" name="sugar" value="100% Đường" checked> 100%</label>
                                 <label class="radio-inline" style="font-weight: 600; color: #34495e;"><input type="radio" name="sugar" value="50% Đường"> 50%</label>
                                 <label class="radio-inline" style="font-weight: 600; color: #34495e;"><input type="radio" name="sugar" value="Không Đường"> 0%</label>
+                            </div>
+
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                                <div style="font-weight: 800; color: #2c3e50; font-size: 1.1em;">🔢 Số lượng</div>
+                                <div class="qty-control">
+                                    <button type="button" class="qty-btn btn-qty-minus">−</button>
+                                    <input type="number" name="quantity" class="qty-input" value="1" min="1" max="99" />
+                                    <button type="button" class="qty-btn btn-qty-plus">+</button>
+                                </div>
                             </div>
                         </div>
 
                         <div class="modal-footer" style="border-top: none; background: #fdfbf7; padding: 0 20px 20px 20px;">
                             <button type="submit" id="btnSubmit_@item.ProductId" class="btn btn-buy btn-block" style="padding: 12px; font-size: 1.1em;">
-                                Thêm vào giỏ - @item.Price.ToString("N0") ₫
+                                Thêm vào giỏ (1) - @item.Price.ToString("N0") ₫
                             </button>
                         </div>
                     </form>
@@ -258,16 +310,56 @@
 </div>
 
 <script>
-        document.querySelectorAll('.size-option').forEach(function (radio) {
-            radio.addEventListener('change', function () {
-                var targetId = radio.getAttribute('data-target');
-                var newText = radio.getAttribute('data-text');
-                if (targetId && newText) {
-                    var btn = document.getElementById(targetId);
-                    if (btn) {
-                        btn.innerText = newText;
+        document.querySelectorAll('.modal').forEach(function (modal) {
+            var qtyInput = modal.querySelector('.qty-input');
+            var btnMinus = modal.querySelector('.btn-qty-minus');
+            var btnPlus = modal.querySelector('.btn-qty-plus');
+            var sizeRadios = modal.querySelectorAll('.size-option');
+            var submitBtn = modal.querySelector('button[type="submit"]');
+
+            if (!qtyInput || !submitBtn) return;
+
+            function updateTotalPrice() {
+                var checkedRadio = modal.querySelector('.size-option:checked');
+                var unitPrice = checkedRadio ? parseInt(checkedRadio.getAttribute('data-price'), 10) : 0;
+                var qty = parseInt(qtyInput.value, 10);
+                if (isNaN(qty) || qty < 1) qty = 1;
+                if (qty > 99) qty = 99;
+
+                var total = unitPrice * qty;
+                submitBtn.innerText = 'Thêm vào giỏ (' + qty + ') - ' + total.toLocaleString('vi-VN') + ' ₫';
+            }
+
+            sizeRadios.forEach(function (radio) {
+                radio.addEventListener('change', updateTotalPrice);
+            });
+
+            if (btnMinus) {
+                btnMinus.addEventListener('click', function () {
+                    var current = parseInt(qtyInput.value, 10) || 1;
+                    if (current > 1) {
+                        qtyInput.value = current - 1;
+                        updateTotalPrice();
                     }
-                }
+                });
+            }
+
+            if (btnPlus) {
+                btnPlus.addEventListener('click', function () {
+                    var current = parseInt(qtyInput.value, 10) || 1;
+                    if (current < 99) {
+                        qtyInput.value = current + 1;
+                        updateTotalPrice();
+                    }
+                });
+            }
+
+            qtyInput.addEventListener('input', updateTotalPrice);
+            qtyInput.addEventListener('change', function () {
+                var val = parseInt(qtyInput.value, 10);
+                if (isNaN(val) || val < 1) qtyInput.value = 1;
+                else if (val > 99) qtyInput.value = 99;
+                updateTotalPrice();
             });
         });
 </script>
