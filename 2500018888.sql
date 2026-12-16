@@ -1,4 +1,4 @@
-﻿IF DB_ID('2500018888') IS NULL
+﻿IF DB_ID(N'2500018888') IS NULL
 BEGIN
     CREATE DATABASE [2500018888];
 END
@@ -61,27 +61,27 @@ INSERT INTO UsersDb(Username, Password, FullName, Role) VALUES
 ('admin', '123456', N'Quản Trị ZuiZui', 'Admin'),
 ('khachhang', '123456', N'Nguyễn Văn A', 'Customer');
 INSERT INTO ProductsDb (ProductName, Price, Description, Image, CategoryId) VALUES
-(N'Trà Sữa Oolong Nướng ZuiZui', 35000, N'Trà Oolong sao nướng nhiệt độ cao đậm đà kết hợp sữa béo dịu.', 'https://images.unsplash.com/photo-1558857563-b371033873b8?q=80&w=600', 1),
-(N'Trà Sữa Khủng Long ZuiZui', 39000, N'Trà sữa truyền thống đậm đà, rưới sốt đường đen quanh thành ly.', 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=600', 1),
-(N'Trà Sữa Khoai Môn', 38000, N'Vị béo ngậy ngọt bùi tự nhiên từ khoai môn tươi sên mịn.', 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=600', 1),
-(N'Trà Sữa Thái Xanh', 32000, N'Trà Thái Xanh truyền thống thanh mát, thoảng hương hoa nhài.', 'https://images.unsplash.com/photo-1517256064527-09c73fc73e38?q=80&w=600', 1),
+(N'Trà Sữa Oolong Nướng ZuiZui', 35000, N'Trà Oolong sao nướng nhiệt độ cao đậm đà kết hợp sữa béo dịu.', '/Images/tra-sua-oolong.jpg', 1),
+(N'Trà Sữa Khủng Long ZuiZui', 39000, N'Trà sữa truyền thống đậm đà, rưới sốt đường đen quanh thành ly.', '/Images/tra-sua-khung-long.jpg', 1),
+(N'Trà Sữa Khoai Môn', 38000, N'Vị béo ngậy ngọt bùi tự nhiên từ khoai môn tươi sên mịn.', '/Images/tra-sua-khoai-mon.jpg', 1),
+(N'Trà Sữa Thái Xanh', 32000, N'Trà Thái Xanh truyền thống thanh mát, thoảng hương hoa nhài.', '/Images/tra-sua-thai-xanh.jpg', 1),
 
-(N'Trà Đào Cam Sả ZuiZui', 40000, N'Vị nồng ấm từ sả tươi, cam vàng mọng nước kết hợp đào giòn.', 'https://images.unsplash.com/photo-1499638673689-79a0b5115d87?q=80&w=600', 2),
-(N'Trà Xoài Chanh Dây', 42000, N'Mứt xoài chín mọng ngọt ngào hòa quyện chanh dây chua thanh.', 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=600', 2),
-(N'Trà Vải Lài Mộng Mơ', 39000, N'Lục trà nhài thanh mát kết hợp quả vải tươi mọng nước.', 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=600', 2),
-(N'Trà Dâu Tây Tuyết Nhiệt Đới', 42000, N'Dâu tây Đà Lạt dầm chua ngọt tươi mát giải nhiệt cực tốt.', 'https://images.unsplash.com/photo-1499638673689-79a0b5115d87?q=80&w=600', 2),
+(N'Trà Đào Cam Sả ZuiZui', 40000, N'Vị nồng ấm từ sả tươi, cam vàng mọng nước kết hợp đào giòn.', '/Images/tra-dao-cam-sa.jpg', 2),
+(N'Trà Xoài Chanh Dây', 42000, N'Mứt xoài chín mọng ngọt ngào hòa quyện chanh dây chua thanh.', '/Images/tra-xoai-chanh-day.jpg', 2),
+(N'Trà Vải Lài Mộng Mơ', 39000, N'Lục trà nhài thanh mát kết hợp quả vải tươi mọng nước.', '/Images/tra-vai-lai.jpg', 2),
+(N'Trà Dâu Tây Tuyết Nhiệt Đới', 42000, N'Dâu tây Đà Lạt dầm chua ngọt tươi mát giải nhiệt cực tốt.', '/Images/tra-dau-tay.jpg', 2),
 
-(N'Sữa Tươi Trân Châu Đường Đen', 42000, N'Sữa tươi Dalatmilk béo thơm kết hợp trân châu đường đen dẻo quánh.', 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=600', 3),
-(N'Sữa Tươi Sương Sáo Đường Đen', 38000, N'Sữa tươi kết hợp thạch sương sáo dai giòn mát lạnh.', 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=600', 3),
-(N'Sữa Tươi Khoai Môn Dầm', 45000, N'Khoai môn tươi sên mịn bùi béo kết hợp sữa tươi thanh trùng.', 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=600', 3),
-(N'Sữa Tươi Matcha Uji', 45000, N'Matcha trà xanh Uji Nhật Bản phối hợp phân lớp cùng sữa tươi.', 'https://images.unsplash.com/photo-1541658016709-82535e94bc69?q=80&w=600', 3),
+(N'Sữa Tươi Trân Châu Đường Đen', 42000, N'Sữa tươi Dalatmilk béo thơm kết hợp trân châu đường đen dẻo quánh.', '/Images/sua-tuoi-tran-chau-duong-den.jpg', 3),
+(N'Sữa Tươi Sương Sáo Đường Đen', 38000, N'Sữa tươi kết hợp thạch sương sáo dai giòn mát lạnh.', '/Images/sua-tuoi-suong-sao.jpg', 3),
+(N'Sữa Tươi Khoai Môn Dầm', 45000, N'Khoai môn tươi sên mịn bùi béo kết hợp sữa tươi thanh trùng.', '/Images/sua-tuoi-khoai-mon.jpg', 3),
+(N'Sữa Tươi Matcha Uji', 45000, N'Matcha trà xanh Uji Nhật Bản phối hợp phân lớp cùng sữa tươi.', '/Images/sua-tuoi-matcha.jpg', 3),
 
-(N'Chocolate Cookie Đá Xay', 48000, N'Bánh Oreo xay nhuyễn cùng sô-cô-la và lớp kem whipping.', 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=600', 4),
-(N'Matcha Đá Xay Kem Tươi', 48000, N'Trà xanh Nhật Bản xay đá tuyết phủ bông kem tươi béo ngậy.', 'https://images.unsplash.com/photo-1541658016709-82535e94bc69?q=80&w=600', 4),
-(N'Cà Phê Đá Xay Caramel', 45000, N'Cà phê Robusta xay đá tuyết cùng sốt caramel thơm lừng.', 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=600', 4),
-(N'Xoài Đá Xay Kem Cheese', 48000, N'Xoài chín tươi xay đá mịn phủ lớp váng phô mai béo mặn.', 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=600', 4),
+(N'Chocolate Cookie Đá Xay', 48000, N'Bánh Oreo xay nhuyễn cùng sô-cô-la và lớp kem whipping.', '/Images/chocolate-cookie-da-xay.jpg', 4),
+(N'Matcha Đá Xay Kem Tươi', 48000, N'Trà xanh Nhật Bản xay đá tuyết phủ bông kem tươi béo ngậy.', '/Images/matcha-da-xay.jpg', 4),
+(N'Cà Phê Đá Xay Caramel', 45000, N'Cà phê Robusta xay đá tuyết cùng sốt caramel thơm lừng.', '/Images/ca-phe-da-xay-caramel.jpg', 4),
+(N'Xoài Đá Xay Kem Cheese', 48000, N'Xoài chín tươi xay đá mịn phủ lớp váng phô mai béo mặn.', '/Images/xoai-da-xay-kem-cheese.jpg', 4),
 
-(N'Lục Trà Macchiato', 38000, N'Lớp kem phô mai béo mặn phủ trên nền lục trà nhài thanh khiết.', 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=600', 5),
-(N'Trà Đen Macchiato', 38000, N'Trà đen đậm vị kết hợp váng kem sữa phô mai mịn màng.', 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=600', 5),
-(N'Cà Phê Muối ZuiZui', 35000, N'Cà phê Robusta Đắk Lắk đậm đà hòa quyện kem muối mặn béo.', 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=600', 5),
-(N'Cà Phê Sữa Đá Sài Gòn', 29000, N'Cà phê pha phin truyền thống kết hợp sữa đặc ngọt ngào.', 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=600', 5);
+(N'Lục Trà Macchiato', 38000, N'Lớp kem phô mai béo mặn phủ trên nền lục trà nhài thanh khiết.', '/Images/luc-tra-macchiato.jpg', 5),
+(N'Trà Đen Macchiato', 38000, N'Trà đen đậm vị kết hợp váng kem sữa phô mai mịn màng.', '/Images/tra-den-macchiato.jpg', 5),
+(N'Cà Phê Muối ZuiZui', 35000, N'Cà phê Robusta Đắk Lắk đậm đà hòa quyện kem muối mặn béo.', '/Images/ca-phe-muoi.jpg', 5),
+(N'Cà Phê Sữa Đá Sài Gòn', 29000, N'Cà phê pha phin truyền thống kết hợp sữa đặc ngọt ngào.', '/Images/ca-phe-sua-da.jpg', 5);
